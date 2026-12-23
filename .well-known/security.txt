@@ -1,5 +1,5 @@
 # Política de divulgação de vulnerabilidades (RFC 9116)
-Contact: mailto:contato@millennaleticia.com
+Contact: https://github.com/melkylop/millenna-leticia/issues
 Expires: 2027-10-31T23:59:59.000Z
 Preferred-Languages: pt, en
 Canonical: https://millennaleticia.com/.well-known/security.txt

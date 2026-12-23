@@ -13,25 +13,26 @@
 //
 // Ao alterar a LISTA de arquivos pré-cacheados, incremente VERSION.
 
-const VERSION = 'v9';
+const VERSION = 'v10';
 const CORE_CACHE = `millenna-core-${VERSION}`;
 const RUNTIME_CACHE = `millenna-runtime-${VERSION}`;
 
-// Apenas o essencial para abrir o site offline.
+// Apenas o essencial para abrir o site offline. O three.js (827 KB) fica de fora: sem ele a página
+// mostra a versão parada, e a partir da segunda visita ele já está no cache de uso.
 const CORE_ASSETS = [
     './',
     './index.html',
     './styles.css',
+    './boot.js',
     './script.js',
     './site.webmanifest',
     './favicon.svg',
-    './assets/fonts/playfair-display-latin.woff2',
-    './assets/fonts/playfair-display-italic-latin.woff2',
+    './assets/fonts/mona-sans-larga-latin.woff2',
     './assets/fonts/plus-jakarta-sans-latin.woff2',
     './assets/vendor/gsap/gsap.min.js',
     './assets/vendor/gsap/ScrollTrigger.min.js',
-    './assets/images/millenna.webp',
-    './assets/images/millenna.jpg'
+    './assets/vendor/lenis/lenis.min.js',
+    './assets/images/abertura/hero-m.webp'
 ];
 
 self.addEventListener('install', (event) => {
@@ -41,13 +42,14 @@ self.addEventListener('install', (event) => {
     self.skipWaiting();
 });
 
-// Ativação: remove caches de versões antigas
+// Ativação: remove as versões antigas DESTE site. Em endereços como usuario.github.io/projeto, todos os
+// projetos dividem a mesma origem: sem o prefixo, apagaríamos o cache dos outros sites.
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys().then((keys) =>
             Promise.all(
                 keys
-                    .filter((key) => key !== CORE_CACHE && key !== RUNTIME_CACHE)
+                    .filter((key) => key.startsWith('millenna-') && key !== CORE_CACHE && key !== RUNTIME_CACHE)
                     .map((key) => caches.delete(key))
             )
         ).then(() => self.clients.claim())
