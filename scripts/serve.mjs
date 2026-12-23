@@ -7,6 +7,7 @@
 // Uso:  npm run dev                       (serve a raiz do projeto)
 //       npm run preview                   (serve dist/, exatamente o que será publicado)
 //       node scripts/serve.mjs --port=8080 --dir=dist
+//       node scripts/serve.mjs --dir=dist --base=/projeto    (site em subpasta, como no GitHub Pages)
 
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
@@ -32,6 +33,7 @@ if (!existsSync(join(BASE, "index.html"))) {
 
 const PORT = Number(args.port) || 3000;
 const HOST = typeof args.host === "string" ? args.host : "127.0.0.1";
+const PREFIX = typeof args.base === "string" ? "/" + args.base.replace(/^\/+|\/+$/g, "") : "";
 const headersFile = [join(BASE, "_headers"), join(ROOT, "_headers")].find(existsSync);
 const RULES = parseHeaders(readFileSync(headersFile, "utf8"));
 
@@ -59,12 +61,15 @@ const server = createServer((req, res) => {
     } catch {
         return send(res, 400, { "Content-Type": "text/plain; charset=utf-8" }, "400 Bad Request");
     }
+    if (PREFIX && urlPath === PREFIX) return send(res, 301, { Location: PREFIX + "/" });
+    const outside = PREFIX && !urlPath.startsWith(PREFIX + "/");
+    if (PREFIX && !outside) urlPath = urlPath.slice(PREFIX.length);
     const baseHeaders = Object.fromEntries(headersFor(RULES, urlPath));
 
     if (req.method !== "GET" && req.method !== "HEAD") {
         return send(res, 405, { ...baseHeaders, Allow: "GET, HEAD", "Content-Type": "text/plain; charset=utf-8" }, "405 Method Not Allowed");
     }
-    if (urlPath.includes("\0") || urlPath.includes("\\")) return notFound(req, res, baseHeaders);
+    if (outside || urlPath.includes("\0") || urlPath.includes("\\")) return notFound(req, res, baseHeaders);
 
     const normalized = posix.normalize(urlPath);
     const rel = normalized === "/" ? "index.html" : normalized.replace(/^\/+/, "");
@@ -100,6 +105,6 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-    console.log(`Servindo ${BASE === ROOT ? "a raiz do projeto" : BASE.slice(ROOT.length + 1) + "/"} em http://${HOST}:${PORT}`);
+    console.log(`Servindo ${BASE === ROOT ? "a raiz do projeto" : BASE.slice(ROOT.length + 1) + "/"} em http://${HOST}:${PORT}${PREFIX ? PREFIX + "/" : ""}`);
     console.log(`Cabeçalhos aplicados a partir de ${headersFile.slice(ROOT.length + 1)} (CSP incluída).`);
 });
