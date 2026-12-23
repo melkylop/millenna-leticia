@@ -1,0 +1,11 @@
+# Dependências e saídas de build
+node_modules/
+dist/
+
+# Logs e temporários
+*.log
+.DS_Store
+Thumbs.db
+
+# Originais pesados (vídeos/imagens antes da otimização): ficam só no computador, nunca vão ao ar nem ao repositório
+_originais/

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ===== PRIMARY META ===== -->
+    <title>Millenna Letícia | Beauty &amp; Care — Criadora de Conteúdo</title>
+    <meta name="description"
+        content="Millenna Letícia, criadora de conteúdo de beleza e cuidados pessoais: skincare, haircare e makeup. Parcerias autênticas com marcas.">
+    <meta name="author" content="Millenna Letícia">
+    <meta name="theme-color" content="#581c87">
+    <meta name="color-scheme" content="light">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="https://millennaleticia.com/">
+
+    <!-- ===== SECURITY (Content Security Policy) =====
+         Tudo é servido do próprio domínio (fontes e GSAP autohospedados): nenhum dado do visitante
+         é enviado a terceiros. Espelha o _headers; frame-ancestors só funciona via cabeçalho HTTP. -->
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types sw-url; upgrade-insecure-requests">
+
+    <!-- ===== ICONS / PWA ===== -->
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/images/icon-192.png" sizes="192x192" type="image/png">
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- ===== OPEN GRAPH ===== -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Millenna Letícia">
+    <meta property="og:title" content="Millenna Letícia | Beauty &amp; Care">
+    <meta property="og:description"
+        content="Criadora de conteúdo de beleza e cuidados pessoais. Skincare, haircare, makeup e parcerias autênticas.">
+    <meta property="og:url" content="https://millennaleticia.com/">
+    <meta property="og:image" content="https://millennaleticia.com/assets/images/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Millenna Letícia, criadora de conteúdo de beleza e cuidados pessoais">
+
+    <!-- ===== TWITTER CARD ===== -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Millenna Letícia | Beauty &amp; Care">
+    <meta name="twitter:description"
+        content="Criadora de conteúdo de beleza e cuidados pessoais. Skincare, haircare, makeup e parcerias autênticas.">
+    <meta name="twitter:image" content="https://millennaleticia.com/assets/images/og-image.jpg">
+    <meta name="twitter:image:alt" content="Millenna Letícia, criadora de conteúdo de beleza e cuidados pessoais">
+
+    <!-- ===== FONTES AUTOHOSPEDADAS (preload das usadas na primeira dobra) ===== -->
+    <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/playfair-display-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- GSAP 3.12.2 autohospedado (antes via CDN: expunha o IP do visitante e dependia de terceiros) -->
+    <script src="assets/vendor/gsap/gsap.min.js" defer></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <!-- ===== STRUCTURED DATA ===== -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://millennaleticia.com/#website",
+          "url": "https://millennaleticia.com/",
+          "name": "Millenna Letícia",
+          "description": "Criadora de conteúdo de beleza e cuidados pessoais.",
+          "inLanguage": "pt-BR",
+          "publisher": { "@id": "https://millennaleticia.com/#person" }
+        },
+        {
+          "@type": "ProfilePage",
+          "@id": "https://millennaleticia.com/#profile",
+          "url": "https://millennaleticia.com/",
+          "name": "Millenna Letícia | Beauty & Care",
+          "inLanguage": "pt-BR",
+          "isPartOf": { "@id": "https://millennaleticia.com/#website" },
+          "dateModified": "2026-11-01",
+          "mainEntity": { "@id": "https://millennaleticia.com/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://millennaleticia.com/#person",
+          "name": "Millenna Letícia",
+          "alternateName": "@millennaleticia",
+          "description": "Criadora de conteúdo de beleza e cuidados pessoais.",
+          "image": "https://millennaleticia.com/assets/images/millenna.jpg",
+          "url": "https://millennaleticia.com/",
+          "jobTitle": "Criadora de Conteúdo Digital",
+          "knowsAbout": ["Skincare", "Haircare", "Maquiagem", "Autocuidado", "Conteúdo UGC"],
+          "email": "mailto:contato@millennaleticia.com",
+          "sameAs": [
+            "https://www.tiktok.com/@millennaleticia",
+            "https://www.instagram.com/millennaleticia",
+            "https://www.youtube.com/@millennaleticia"
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+
+<body>
+
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- PRELOADER (decorativo) -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <p class="preloader-text">Millenna Letícia</p>
+        <div class="preloader-bar">
+            <div class="preloader-bar-fill" id="preloader-fill"></div>
+        </div>
+    </div>
+
+    <!-- CURSOR EFFECTS (decorativos) -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+    <div class="cursor-trail" id="cursor-trail" aria-hidden="true"></div>
+
+    <!-- NAVIGATION -->
+    <header>
+        <nav class="navbar" id="navbar" aria-label="Navegação principal">
+            <a href="#hero" class="nav-logo" aria-label="Millenna Letícia — ir para o início">Millenna Letícia</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero">Início</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#services">Conteúdo</a></li>
+                <li><a href="#fotos">Fotos</a></li>
+                <li><a href="#social">Redes</a></li>
+                <li><a href="#contact" class="nav-cta">Contato</a></li>
+            </ul>
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu" aria-controls="nav-links" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+
+    <!-- ============================== -->
+    <!-- SECTION 1: HERO               -->
+    <!-- ============================== -->
+    <!-- Fundo roxo suave: para voltar ao fundo branco original, REMOVA a classe "hero--roxo" abaixo. -->
+    <section class="hero hero--roxo" id="hero">
+        <!-- Floating Particles -->
+        <div class="hero-particles" id="hero-particles" aria-hidden="true"></div>
+
+        <!-- Background Giant Text (decorativo) -->
+        <div class="hero-bg-text" id="bg-text" aria-hidden="true">LETÍCIA</div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <p class="hero-subtitle" id="hero-subtitle" lang="en">Beauty &amp; Personal Care</p>
+            <h1 class="hero-title" id="hero-title">
+                MILLENNA
+                <span class="highlight">LETÍCIA</span>
+            </h1>
+            <p class="hero-tagline" id="hero-tagline">Transformando beleza em arte, um conteúdo de cada vez.</p>
+            <div class="hero-cta-group" id="hero-cta">
+                <a href="#services" class="btn-primary"><span>Descobrir Mais</span> <span aria-hidden="true">→</span></a>
+                <a href="#social" class="btn-ghost">Redes Sociais <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator" id="scroll-indicator" aria-hidden="true">
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- SECTION 2: ABOUT               -->
+    <!-- ============================== -->
+    <section class="photo-shrink-section" id="about" aria-labelledby="about-title">
+        <!-- Background Name Carousel (decorativo: oculto de leitores de tela) -->
+        <div class="name-carousel-bg" id="name-carousel-bg" aria-hidden="true">
+            <div class="name-carousel-track" id="name-track-1">
+                <span>MILLENNA</span>
+                <span class="dot">✦</span>
+                <span>LETÍCIA</span>
+                <span class="dot">✦</span>
+                <span>BEAUTY</span>
+                <span class="dot">✦</span>
+                <span>MILLENNA</span>
+                <span class="dot">✦</span>
+                <span>LETÍCIA</span>
+                <span class="dot">✦</span>
+                <span>BEAUTY</span>
+                <span class="dot">✦</span>
+            </div>
+            <div class="name-carousel-track reverse" id="name-track-2">
+                <span>CARE</span>
+                <span class="dot">✦</span>
+                <span>LETÍCIA</span>
+                <span class="dot">✦</span>
+                <span>GLOW</span>
+                <span class="dot">✦</span>
+                <span>CARE</span>
+                <span class="dot">✦</span>
+                <span>LETÍCIA</span>
+                <span class="dot">✦</span>
+                <span>GLOW</span>
+                <span class="dot">✦</span>
+            </div>
+            <div class="name-carousel-track" id="name-track-3">
+                <span>MILLENNA</span>
+                <span class="dot">✦</span>
+                <span>BEAUTY</span>
+                <span class="dot">✦</span>
+                <span>LETÍCIA</span>
+                <span class="dot">✦</span>
+                <span>MILLENNA</span>
+                <span class="dot">✦</span>
+                <span>BEAUTY</span>
+                <span class="dot">✦</span>
+                <span>LETÍCIA</span>
+                <span class="dot">✦</span>
+            </div>
+        </div>
+        <!-- About Content (por cima do carrossel de nomes) -->
+        <div class="about-container">
+            <div class="about-photo-wrapper">
+                <picture>
+                    <source srcset="assets/images/millenna.webp" type="image/webp">
+                    <img src="assets/images/millenna.jpg" alt="Millenna Letícia, criadora de conteúdo de beleza" class="about-photo" width="1000" height="1000" loading="lazy" decoding="async">
+                </picture>
+                <div class="about-photo-accent" aria-hidden="true"></div>
+            </div>
+            <div class="about-text">
+                <p class="section-eyebrow">Sobre Mim</p>
+                <h2 class="about-title" id="about-title">Millenna <span class="highlight">Letícia</span></h2>
+                <p class="about-bio">Criadora de conteúdo apaixonada por beleza, skincare e cuidados capilares. Meus vídeos nasceram de um desejo real: mostrar que cuidar de si mesma pode ser simples, acessível e transformador.</p>
+                <p class="about-bio">Com mais de <strong>20 milhões de visualizações</strong> no TikTok, Instagram e YouTube, construí uma comunidade de pessoas que acreditam no poder da autenticidade. Cada conteúdo que eu crio carrega verdade, e é isso que conecta.</p>
+                <p class="about-bio">Meu trabalho vai além de dicas de beleza. É sobre autoestima, confiança e inspirar você a se sentir bem na própria pele, todos os dias.</p>
+                <div class="about-signature">
+                    <span class="signature-line" aria-hidden="true"></span>
+                    <span class="signature-text">@millennaleticia</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- MARQUEE INFINITE SCROLL        -->
+    <!-- ============================== -->
+    <section class="marquee-section" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+            <span class="marquee-item">BEAUTY</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">SKINCARE</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">HAIRCARE</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">MAKEUP</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">SELF-CARE</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">GLOW UP</span>
+            <span class="marquee-dot"></span>
+            <!-- Duplicated for seamless loop -->
+            <span class="marquee-item">BEAUTY</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">SKINCARE</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">HAIRCARE</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">MAKEUP</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">SELF-CARE</span>
+            <span class="marquee-dot"></span>
+            <span class="marquee-item">GLOW UP</span>
+            <span class="marquee-dot"></span>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- SECTION 3: SOCIAL COMMUNITY    -->
+    <!-- ============================== -->
+    <section class="community-section" id="services" aria-labelledby="services-title">
+        <div class="community-container">
+            <!-- Left Side: Text -->
+            <div class="community-text">
+                <p class="section-eyebrow">O que eu faço</p>
+                <h2 class="community-title" id="services-title">Conteúdo que<br><span class="highlight">Inspira</span></h2>
+                <p class="community-desc">Criando conteúdos autênticos que conectam, ensinam e transformam a forma como você cuida da sua beleza.</p>
+                <a href="https://www.tiktok.com/@millennaleticia" target="_blank" rel="noopener noreferrer" class="link-arrow">Ver mais no TikTok <span aria-hidden="true">→</span><span class="visually-hidden"> (abre em nova aba)</span></a>
+            </div>
+
+            <!-- Right Side: Staggered Grid (carrossel com snap no mobile) -->
+            <div class="community-grid" id="community-grid" role="group" aria-label="Vídeos de conteúdo">
+                <!-- Column 1 -->
+                <div class="grid-col col-1">
+                    <a class="migs-card card-top" href="https://www.tiktok.com/@millennaleticia/video/7557378464735612172" target="_blank" rel="noopener noreferrer">
+                        <video data-src="assets/videos/video1.mp4" poster="assets/posters/video1.webp" width="480" height="600" loop muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de beleza de Millenna Letícia"></video>
+                        <div class="migs-info">
+                            <p class="migs-handle">@millennaleticia</p>
+                            <p class="migs-tag">Beleza</p>
+                        </div>
+                        <span class="migs-platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.72a5.7 5.7 0 0 0-.78-.06 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.25-1.48z"/></svg></span>
+                        <span class="visually-hidden">(assistir no TikTok, abre em nova aba)</span>
+                    </a>
+                    <a class="migs-card card-bottom" href="https://www.tiktok.com/@millennaleticia/video/7623053301113769224" target="_blank" rel="noopener noreferrer">
+                        <video data-src="assets/videos/video2.mp4" poster="assets/posters/video2.webp" width="480" height="600" loop muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de cuidados com os cabelos de Millenna Letícia"></video>
+                        <div class="migs-info color-gold">
+                            <p class="migs-handle">@millennaleticia</p>
+                            <p class="migs-tag">Hair Care</p>
+                        </div>
+                        <span class="migs-platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.72a5.7 5.7 0 0 0-.78-.06 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.25-1.48z"/></svg></span>
+                        <span class="visually-hidden">(assistir no TikTok, abre em nova aba)</span>
+                    </a>
+                </div>
+                <!-- Column 2 -->
+                <div class="grid-col col-2">
+                    <a class="migs-card card-center" href="https://www.instagram.com/reel/DdjiZlexmSn/" target="_blank" rel="noopener noreferrer">
+                        <video data-src="assets/videos/video3.mp4" poster="assets/posters/video3.webp" width="480" height="600" loop muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de criação de conteúdo de Millenna Letícia"></video>
+                        <div class="migs-info color-purple">
+                            <p class="migs-handle">@millennaleticia</p>
+                            <p class="migs-tag">Creator</p>
+                        </div>
+                        <span class="migs-platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="visually-hidden">(assistir no Instagram, abre em nova aba)</span>
+                    </a>
+                </div>
+                <!-- Column 3 -->
+                <div class="grid-col col-3">
+                    <a class="migs-card card-top" href="https://www.instagram.com/reel/DTGSm1IkdKx/" target="_blank" rel="noopener noreferrer">
+                        <video data-src="assets/videos/video4.mp4" poster="assets/posters/video4.webp" width="480" height="600" loop muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de maquiagem de Millenna Letícia"></video>
+                        <div class="migs-info">
+                            <p class="migs-handle">@millennaleticia</p>
+                            <p class="migs-tag">Makeup</p>
+                        </div>
+                        <span class="migs-platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="visually-hidden">(assistir no Instagram, abre em nova aba)</span>
+                    </a>
+                    <a class="migs-card card-bottom" href="https://www.instagram.com/reel/DcCFNR1BxDU/" target="_blank" rel="noopener noreferrer">
+                        <video data-src="assets/videos/video5.mp4" poster="assets/posters/video5.webp" width="480" height="600" loop muted playsinline preload="none" disablepictureinpicture disableremoteplayback aria-label="Vídeo de lifestyle de Millenna Letícia"></video>
+                        <div class="migs-info color-purple">
+                            <p class="migs-handle">@millennaleticia</p>
+                            <p class="migs-tag">Lifestyle</p>
+                        </div>
+                        <span class="migs-platform" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+                        <span class="visually-hidden">(assistir no Instagram, abre em nova aba)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- SECTION 3.5: PHOTOS / PORTFOLIO -->
+    <!-- ============================== -->
+    <section class="photos-section" id="fotos" aria-labelledby="fotos-title">
+        <div class="section-header">
+            <p class="section-eyebrow">Portfólio</p>
+            <div class="section-divider" aria-hidden="true"></div>
+            <h2 class="section-title" id="fotos-title">Fotos</h2>
+            <p class="section-desc">As fotos convertem em estética, personalidade e confiança do cliente da marca. É possível se identificar e inspirar com a sua rotina e lifestyle apenas com uma foto.</p>
+        </div>
+
+        <div class="photos-grid">
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto1.jpg" alt="Ensaio Pantene — Hair Care" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Pantene</p>
+                    <p class="photo-card-sub">Hair Care</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto2.jpg" alt="Rotina de skincare" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Skincare</p>
+                    <p class="photo-card-sub">Rotina</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto3.jpg" alt="Coloração Niely" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Niely</p>
+                    <p class="photo-card-sub">Coloração</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto4.jpg" alt="Maquiagem e beleza" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Makeup</p>
+                    <p class="photo-card-sub">Beleza</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto5.jpg" alt="Autocuidado com Dove" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Dove</p>
+                    <p class="photo-card-sub">Autocuidado</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto6.jpg" alt="Lifestyle no dia a dia" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Lifestyle</p>
+                    <p class="photo-card-sub">Dia a Dia</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto7.jpg" alt="Cuidado capilar com L'Oréal" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">L'Oréal</p>
+                    <p class="photo-card-sub">Cabelos</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto8.jpg" alt="Cuidado com cachos DevaCurl" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">DevaCurl</p>
+                    <p class="photo-card-sub">Cachos</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto9.jpg" alt="Resenha de produtos" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Resenha</p>
+                    <p class="photo-card-sub">Produtos</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto10.jpg" alt="Skincare La Roche-Posay" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">La Roche</p>
+                    <p class="photo-card-sub">Skincare</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto11.jpg" alt="Glow up e estética" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Glow Up</p>
+                    <p class="photo-card-sub">Estética</p>
+                </div>
+            </article>
+            <article class="photo-card">
+                <div class="photo-card-media">
+                    <span class="photo-placeholder" aria-hidden="true">✦</span>
+                    <img src="assets/images/fotos/foto12.jpg" alt="Editorial de beleza" width="600" height="800" loading="lazy" decoding="async">
+                </div>
+                <div class="photo-card-caption">
+                    <p class="photo-card-title">Editorial</p>
+                    <p class="photo-card-sub">Beleza</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- SECTION 4: BRANDS             -->
+    <!-- ============================== -->
+    <section class="brands-section" id="brands" aria-labelledby="brands-title">
+        <div class="section-header">
+            <p class="section-eyebrow">Parceiros</p>
+            <h2 class="section-title" id="brands-title">Marcas Trabalhadas</h2>
+            <p class="section-desc">Marcas que já fizeram parte das minhas colaborações, criadas com estilo e autenticidade.</p>
+        </div>
+        <div class="brands-grid">
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/Pantene.webp" alt="Logo da Pantene" width="441" height="302" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">Pantene</p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/pro.png" alt="Logo da Beautify Pro" width="808" height="632" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">Beautify Pro</p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/Niely.jpeg" alt="Logo da Niely" width="404" height="316" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">Niely</p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/deva.webp" alt="Logo da DevaCurl" width="250" height="250" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">DevaCurl</p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/dove.jpg" alt="Logo da Dove" width="289" height="200" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">Dove</p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/la.jpg" alt="Logo da La Roche-Posay" width="600" height="216" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">La <span class="nowrap">Roche-Posay</span></p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/Loreal.jpg" alt="Logo da L'Oréal Paris" width="560" height="316" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">L'Oréal Paris</p>
+            </article>
+            <article class="brand-card">
+                <div class="brand-logo">
+                    <img src="assets/images/ftw.webp" alt="Logo da FTW" width="400" height="150" loading="lazy" decoding="async">
+                </div>
+                <p class="brand-name">FTW</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- SECTION 5: SOCIAL / CONNECT    -->
+    <!-- ============================== -->
+    <section class="social-section" id="social" aria-labelledby="social-title">
+        <div class="section-header">
+            <p class="section-eyebrow">Me acompanhe</p>
+            <div class="section-divider" aria-hidden="true"></div>
+            <h2 class="section-title" id="social-title">Redes Sociais</h2>
+            <p class="section-desc">Acompanhe meu conteúdo diário nas principais plataformas.</p>
+        </div>
+
+        <div class="bento-grid">
+            <!-- 1. TikTok Main (Span 2 cols) -->
+            <a href="https://www.tiktok.com/@millennaleticia" target="_blank" rel="noopener noreferrer" class="bento-card bento-tt-main">
+                <span class="tt-glow tt-glow-cyan" aria-hidden="true"></span>
+                <span class="tt-glow tt-glow-red" aria-hidden="true"></span>
+
+                <div class="tt-top">
+                    <div class="tt-brand">
+                        <span class="tt-logo-badge">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.1v12.4a2.59 2.59 0 1 1-2.59-2.6c.27 0 .53.04.78.12V9.72a5.7 5.7 0 0 0-.78-.06 5.7 5.7 0 1 0 5.7 5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3a4.28 4.28 0 0 1-3.25-1.48z"/>
+                            </svg>
+                        </span>
+                        <span class="tt-brand-meta">
+                            <span class="tt-brand-name">TikTok</span>
+                            <span class="tt-handle">@millennaleticia</span>
+                        </span>
+                    </div>
+                    <span class="tt-follow">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                        Seguir
+                    </span>
+                </div>
+
+                <div class="tt-bottom">
+                    <span class="tt-number">20M+</span>
+                    <span class="tt-number-label">Visualizações alcançadas</span>
+                    <p class="tt-main-desc">Criando tendências e engajando milhões de pessoas com conteúdo real e autêntico.</p>
+                </div>
+                <span class="visually-hidden">(abre em nova aba)</span>
+            </a>
+
+            <!-- 2. Instagram (Span 1 col, Span 2 rows) -->
+            <a href="https://www.instagram.com/millennaleticia" target="_blank" rel="noopener noreferrer" class="bento-card bento-ig">
+                <picture>
+                    <source srcset="assets/images/millenna.webp" type="image/webp">
+                    <img src="assets/images/millenna.jpg" alt="Millenna Letícia no Instagram" class="bento-bg-img" width="1000" height="1000" loading="lazy" decoding="async">
+                </picture>
+                <div class="bento-overlay" aria-hidden="true"></div>
+                <div class="bento-content">
+                    <span class="bento-tag ig-tag">Instagram</span>
+                    <h3 class="bento-title">Nova<br>Fase</h3>
+                    <p class="bento-desc">Perfil novo, em crescimento constante! Acompanhe o lifestyle diário de perto.</p>
+                </div>
+                <span class="visually-hidden">(abre em nova aba)</span>
+            </a>
+
+            <!-- 3. Em números (Span 2 cols) -->
+            <div class="bento-card bento-tt-stats">
+                <!-- Brilho de 4 pontas da marca (mesmo desenho do favicon), só contorno -->
+                <svg class="stats-sparkle" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path d="M50 14 C53.5 38 62 46.5 86 50 C62 53.5 53.5 62 50 86 C46.5 62 38 53.5 14 50 C38 46.5 46.5 38 50 14 Z"/></svg>
+
+                <div class="stats-head">
+                    <h3 class="stats-title">Em números</h3>
+                    <span class="stats-rule" aria-hidden="true"></span>
+                    <span class="stats-handle">@millennaleticia</span>
+                </div>
+
+                <dl class="stats-list">
+                    <div class="stat stat-main">
+                        <dt class="stat-label">Engajamento médio</dt>
+                        <dd class="stat-value">8,5<span class="unit">%</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="stat-label"><svg class="stat-heart" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M34.6 3.1c-4.5 0-7.9 1.8-10.6 5.6-2.7-3.7-6.1-5.5-10.6-5.5C6 3.1 0 9.6 0 17.6c0 7.3 5.4 12 10.6 16.5.6.5 1.3 1.1 1.9 1.7l2.3 2c4.4 3.9 6.6 5.9 7.6 6.5.5.3 1.1.5 1.7.5.6 0 1.1-.2 1.6-.5 1-.6 2.8-2.2 7.8-6.8l2-1.8c.7-.6 1.3-1.2 2-1.7C42.7 29.6 48 25 48 17.6c0-8-6-14.5-13.4-14.5z"/></svg>Curtidas nos vídeos</dt>
+                        <dd class="stat-value"><span class="plus">+</span>400<span class="unit">k</span></dd>
+                    </div>
+                    <div class="stat">
+                        <dt class="stat-label">Seguidores fiéis</dt>
+                        <dd class="stat-value"><span class="plus">+</span>20<span class="unit">k</span></dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================== -->
+    <!-- SECTION 5: CTA / CONTACT       -->
+    <!-- ============================== -->
+    <section class="cta-section" id="contact" aria-labelledby="contact-title">
+        <div class="cta-container">
+            <div class="cta-glow" aria-hidden="true"></div>
+            <p class="section-eyebrow">Vamos Trabalhar Juntos?</p>
+            <div class="section-divider" aria-hidden="true"></div>
+            <h2 class="section-title" id="contact-title">Parcerias &amp;<br>Colaborações</h2>
+            <p class="section-desc">Interessado em uma parceria autêntica que gera resultados? Vamos conversar e criar
+                algo incrível juntos.</p>
+            <a href="https://wa.me/559284657827?text=Ol%C3%A1%2C%20Millenna!%20Vim%20pelo%20seu%20site%20e%20gostaria%20de%20conversar%20sobre%20uma%20parceria." target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>Entrar em Contato</span>
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                <span class="visually-hidden">(abre o WhatsApp em nova aba)</span>
+            </a>
+            <p class="cta-email">ou escreva para <a href="mailto:contato@millennaleticia.com">contato@millennaleticia.com</a></p>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span class="footer-brand">Millenna Letícia</span>
+        <ul class="footer-links">
+            <li><a href="privacidade.html">Política de Privacidade</a></li>
+            <li><a href="https://www.tiktok.com/@millennaleticia" target="_blank" rel="noopener noreferrer">TikTok<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.instagram.com/millennaleticia" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+            <li><a href="https://www.youtube.com/@millennaleticia" target="_blank" rel="noopener noreferrer">YouTube<span class="visually-hidden"> (abre em nova aba)</span></a></li>
+        </ul>
+        <span class="footer-copy">© <span id="year">2026</span> Millenna Letícia — Todos os direitos reservados</span>
+    </footer>
+
+</body>
+
+</html>

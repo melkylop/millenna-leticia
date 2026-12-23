@@ -1,0 +1,16 @@
+{
+  "_nota": "Hashes SHA-384 dos arquivos de terceiros copiados para o projeto. npm run check recalcula e falha se algum arquivo for alterado. Ao atualizar o GSAP: baixe do cdnjs/npm, confira a versão, recalcule e atualize este arquivo.",
+  "biblioteca": "GSAP",
+  "versao": "3.12.2",
+  "origem": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/",
+  "arquivos": {
+    "gsap.min.js": {
+      "caminho": "assets/vendor/gsap/gsap.min.js",
+      "integrity": "sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS"
+    },
+    "ScrollTrigger.min.js": {
+      "caminho": "assets/vendor/gsap/ScrollTrigger.min.js",
+      "integrity": "sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE"
+    }
+  }
+}

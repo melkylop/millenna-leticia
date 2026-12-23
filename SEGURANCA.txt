@@ -1,0 +1,115 @@
+SEGURANÇA — OWASP TOP 10:2025 APLICADO AO SITE MILLENNA LETÍCIA
+================================================================
+
+Escopo: site ESTÁTICO (HTML/CSS/JS), sem backend, sem banco de dados, sem login, sem formulários e
+sem cookies. Por isso itens como Autenticação e SQL Injection não se aplicam, mas todos os demais
+têm controles ativos e verificados automaticamente por `npm run check` (que bloqueia o build).
+
+Referência: https://owasp.org/Top10/2025/
+
+RESUMO
+------
+  A01 Broken Access Control ..................... ATENDIDO  (exposição de arquivos internos, clickjacking)
+  A02 Security Misconfiguration ................. ATENDIDO  (cabeçalhos, CSP, hospedagem)
+  A03 Software Supply Chain Failures ............ ATENDIDO  (zero dependências npm, GSAP com hash)
+  A04 Cryptographic Failures .................... ATENDIDO  (HTTPS forçado, nada sensível guardado)
+  A05 Injection ................................. ATENDIDO  (CSP + Trusted Types; nenhum sink no JS)
+  A06 Insecure Design ........................... ATENDIDO  (superfície mínima, privacidade por padrão)
+  A07 Authentication Failures ................... N/A       (não há login, sessão nem senha)
+  A08 Software or Data Integrity Failures ....... ATENDIDO  (integridade do vendor, cache do SW restrito)
+  A09 Logging & Alerting Failures ............... PARCIAL   (depende da hospedagem: ver "Ações suas")
+  A10 Mishandling of Exceptional Conditions ..... ATENDIDO  (404, fallbacks, módulos JS isolados)
+
+DETALHES POR ITEM
+-----------------
+A01 — Controle de acesso
+  - Só vai ao ar o que está na lista de permissão (scripts/lib.mjs). `npm run build` gera dist/ e ABORTA
+    se qualquer arquivo interno (AGENTS, README, SEGURANCA, package.json, scripts/, _originais/,
+    .git, .env, *.log e qualquer outra pasta oculta) aparecer lá.
+  - Servidor local (npm run dev) serve apenas a lista pública: /AGENTS.txt, /package.json, /scripts/*,
+    /_originais/* respondem 404; path traversal (../, %2e%2e) bloqueado; só GET/HEAD.
+  - Clickjacking: X-Frame-Options: DENY + CSP frame-ancestors 'none'. COOP same-origin, CORP same-site.
+  - Vazamento de localização: `check` falha se uma foto tiver GPS no EXIF ou um vídeo tiver localização.
+    Os vídeos publicados foram limpos de metadados (IDs de plataforma, encoder, localização).
+  - Apache (.htaccess gerado): bloqueia dotfiles e arquivos internos caso a raiz seja publicada por engano.
+
+A02 — Configuração
+  - Cabeçalhos (arquivo _headers; gerados também para Apache e Vercel via --target): CSP, HSTS,
+    X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy (câmera, microfone,
+    geolocalização, pagamento etc. desligados), COOP, CORP, X-Permitted-Cross-Domain-Policies.
+  - CSP sem 'unsafe-inline', sem 'unsafe-eval' e sem nenhuma origem externa; object-src 'none';
+    base-uri 'none'; form-action 'none'; frame-src 'none'; frame-ancestors 'none'.
+  - `check` falha se algum cabeçalho obrigatório sumir, se a CSP for relaxada ou se a CSP da <meta>
+    divergir do _headers.
+  - HSTS: max-age de 1 ano SEM includeSubDomains/preload (só adicione após confirmar HTTPS em todos os
+    subdomínios; preload é difícil de desfazer).
+
+A03 — Cadeia de suprimentos
+  - Nenhuma dependência npm (nem de desenvolvimento). Nenhum `npx` (que baixaria código não fixado a
+    cada execução). package.json com "private": true.
+  - GSAP 3.12.2 copiado para assets/vendor/gsap/ com hash SHA-384 em INTEGRITY.json, idêntico ao
+    publicado no cdnjs. `check` recalcula o hash: arquivo alterado = erro. `npm audit`: 0 vulnerabilidades.
+    (Há versão mais nova, 3.15.0; atualizar é opcional e deve ser feito conferindo hash e testando.)
+  - Fontes autohospedadas (OFL). Sem CDN, sem Google Fonts, sem tag manager, sem pixel.
+
+A04 — Criptografia / transporte
+  - HSTS + CSP upgrade-insecure-requests. `check` falha se existir qualquer recurso http:// (conteúdo misto).
+  - O site não guarda segredos, senhas, tokens, cookies nem localStorage. O único armazenamento é um
+    sessionStorage com um indicador "animação de abertura já exibida".
+
+A05 — Injeção
+  - Sem backend (nada de SQL/NoSQL/comando). Contra DOM XSS: o JS próprio não usa innerHTML, eval,
+    document.write, setTimeout com string nem manipuladores inline (on*=); `check` falha se surgirem.
+  - CSP script-src 'self' + Trusted Types obrigatório (require-trusted-types-for 'script'). Existe uma
+    única política, "sw-url", que só aceita a URL fixa ./sw.js (para registrar o Service Worker).
+  - Testado em navegador real (Chromium): injeção de innerHTML, <script> inline, script externo,
+    imagem/fetch de exfiltração e iframe externo foram TODOS bloqueados.
+  - mailto: com destinatário e assunto fixos (sem parâmetros vindos do usuário).
+
+A06 — Design inseguro
+  - Superfície de ataque mínima por desenho: sem formulários, sem APIs, sem terceiros. Se um dia
+    houver formulário, `check` emite aviso exigindo CSP form-action, HTTPS, validação no servidor,
+    proteção anti-spam/CSRF e atualização da política de privacidade.
+  - Canal de divulgação de vulnerabilidades: .well-known/security.txt (RFC 9116). `check` avisa quando
+    a data Expires estiver a menos de 30 dias e falha se expirar. Expira em 31/10/2027.
+  - Privacidade por padrão (LGPD): nenhum dado do visitante vai a terceiros.
+
+A07 — Autenticação
+  - Não se aplica. Se adicionar área logada/painel: reavaliar tudo (MFA, sessão, rate-limit, senhas).
+
+A08 — Integridade
+  - Integridade do GSAP verificada por hash (A03). Nenhum script de terceiros executa na página.
+  - Service Worker: só armazena respostas 200, da própria origem, sem "no-store"; cache com limite de
+    entradas; vídeos e requisições Range nunca passam pelo cache; rede primeiro para HTML/CSS/JS
+    (uma versão corrompida/antiga não "gruda" no visitante).
+  - Build reproduzível e protegido por portão de qualidade (check) antes de gerar dist/.
+
+A09 — Registro e alerta (PARCIAL — site estático não gera logs próprios)
+  - Servidor local registra cada requisição. Em produção, o registro/alerta é da hospedagem: ver abaixo.
+
+A10 — Condições excepcionais
+  - 404.html com os mesmos cabeçalhos de segurança; servidor local responde 404/405/416 corretamente.
+  - Service Worker: falha de rede cai no cache/página inicial; nunca lança erro para o visitante.
+  - script.js: cada módulo roda isolado (um erro não derruba os demais); se o GSAP falhar o site
+    aparece completo (classe no-gsap); preloader tem rede de segurança de 3 s.
+
+AÇÕES QUE DEPENDEM DE VOCÊ (fora do código)
+-------------------------------------------
+  1. Ative autenticação em 2 fatores no registro do domínio, na hospedagem, no e-mail e no
+     TikTok/Instagram (conta sequestrada é o risco mais provável para uma criadora de conteúdo).
+  2. E-mail do domínio: configure SPF, DKIM e DMARC no DNS (impede que terceiros enviem e-mails
+     "como se fossem" contato@seudominio). Se possível, CAA e DNSSEC.
+  3. Hospedagem: ative HTTPS automático (Let's Encrypt), log de acesso e alerta de indisponibilidade
+     (monitor de uptime). Registre o site no Google Search Console (alerta de malware/segurança).
+  4. Depois de publicar, confira os cabeçalhos em https://securityheaders.com e https://observatory.mozilla.org
+     (nota esperada: A/A+).
+  5. Renove a data Expires do .well-known/security.txt antes de 31/10/2027 e confirme que o e-mail
+     de contato existe.
+  6. Fotos novas: remova metadados antes de colocar em assets/images/fotos/ (o check bloqueia GPS):
+       exiftool -all= -overwrite_original foto.jpg
+     Sem exiftool: ffmpeg -i foto.jpg -map_metadata -1 -q:v 2 saida.jpg
+
+LIMITES DESTA AVALIAÇÃO
+-----------------------
+Cobre o código e a configuração deste repositório. Não substitui um teste de invasão (pentest) nem
+cobre a segurança do provedor de hospedagem, do DNS, do e-mail e das contas das redes sociais.

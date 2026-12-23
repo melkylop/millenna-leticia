@@ -1,0 +1,13 @@
+Fontes autohospedadas (subconjunto "latin", formato WOFF2, fontes variáveis)
+============================================================================
+
+- Playfair Display  — Copyright 2017 The Playfair Display Project Authors
+  (https://github.com/clauseggers/Playfair-Display)
+- Plus Jakarta Sans — Copyright 2020 The Plus Jakarta Sans Project Authors
+  (https://github.com/tokotype/PlusJakartaSans)
+
+Ambas licenciadas sob a SIL Open Font License, Version 1.1:
+https://openfontlicense.org
+
+A licença permite uso comercial, redistribuição e autohospedagem, desde que
+este aviso de licença acompanhe as fontes.

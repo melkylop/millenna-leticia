@@ -1,0 +1,17 @@
+{
+  "name": "millenna-leticia-ugc",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Site premium para Millenna Letícia",
+  "author": "Millenna Letícia",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "preview": "node scripts/serve.mjs --dir=dist",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

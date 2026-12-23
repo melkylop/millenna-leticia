@@ -1,0 +1,48 @@
+# Cabeçalhos de segurança e cache (Netlify / Cloudflare Pages).
+# Para Apache use .htaccess, para Nginx use add_header, para Vercel use vercel.json.
+# Mantenha a CSP em sincronia com a <meta http-equiv="Content-Security-Policy"> das páginas HTML.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-site
+  X-Permitted-Cross-Domain-Policies: none
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; frame-ancestors 'none'; require-trusted-types-for 'script'; trusted-types sw-url; upgrade-insecure-requests
+
+# HTML, CSS, JS, manifest e Service Worker: sempre revalidados (entrega atualizações na hora; 304 é barato)
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/privacidade.html
+  Cache-Control: no-cache
+/404.html
+  Cache-Control: no-cache
+/styles.css
+  Cache-Control: no-cache
+/script.js
+  Cache-Control: no-cache
+/site.webmanifest
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+
+# Fontes e GSAP (arquivos versionados, nunca mudam): cache de 1 ano
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Imagens e posters mantêm o nome ao serem substituídos (ex.: fotoN.jpg): cache curto + atualização em segundo plano
+/assets/images/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+/assets/posters/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800
+
+# Vídeos (pesados): cache de 30 dias
+/assets/videos/*
+  Cache-Control: public, max-age=2592000
