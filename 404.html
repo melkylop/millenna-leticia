@@ -1,35 +1,33 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
-    <title>Página não encontrada | Millenna Letícia</title>
-    <meta name="description" content="A página que você procura não foi encontrada.">
-    <meta name="robots" content="noindex, follow">
-    <meta name="theme-color" content="#581c87">
-    <meta name="color-scheme" content="light">
+<title>Página não encontrada | Millenna Letícia</title>
+<meta name="description" content="A página que você procura não foi encontrada.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#180c22">
+<meta name="color-scheme" content="light">
 
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types sw-url; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; require-trusted-types-for 'script'; trusted-types sw-url; upgrade-insecure-requests">
 
-    <!-- Caminhos iniciados em "/": esta página é servida em qualquer URL inexistente (ex.: /foo/bar) -->
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/styles.css">
+<!-- Caminhos iniciados em "/": esta página responde em qualquer endereço inexistente (ex.: /foo/bar).
+     Quando o site fica em uma subpasta, o build acrescenta a subpasta neles. -->
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
 </head>
+<body class="apoio perdida">
 
-<body>
-    <header class="simple-header">
-        <a href="/" class="nav-logo" aria-label="Millenna Letícia — ir para o início">Millenna Letícia</a>
-    </header>
+<header class="wrap apoio-topo">
+    <a class="nav-logo" href="/">Millenna Letícia</a>
+</header>
 
-    <main class="page-404">
-        <p class="code" aria-hidden="true">404</p>
-        <h1>Página não encontrada</h1>
-        <p>O endereço que você tentou acessar não existe ou foi movido. Que tal voltar ao início?</p>
-        <a href="/" class="btn-primary"><span>Voltar ao início</span> <span aria-hidden="true">→</span></a>
-    </main>
+<main>
+    <h1 class="title">Página não encontrada</h1>
+    <p>O endereço que você tentou acessar não existe ou foi movido.</p>
+    <a class="btn" href="/">Voltar ao início</a>
+</main>
+
 </body>
-
 </html>

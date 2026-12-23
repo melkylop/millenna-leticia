@@ -1,118 +1,130 @@
-DOCUMENTO DE CONTEXTO PARA AGENTES IA E DESENVOLVEDORES
-=======================================================
+CONTEXTO TÉCNICO DO PROJETO
+===========================
 
-NOME DO PROJETO: Site UGC Millenna Letícia
-STATUS: Em desenvolvimento ativo
-VERSÃO: 2.0.0
+NOME DO PROJETO: Site da criadora de conteúdo Millenna Letícia
+STATUS: no ar em https://melkylop.github.io/millenna-leticia/
+VERSÃO: 3.0.0 (repaginação completa de dezembro de 2026)
 LOCALIZAÇÃO: raiz do repositório (não registrar caminhos de máquinas pessoais neste arquivo)
 
 1. OBJETIVO DO PROJETO
 ----------------------
-Site profissional e premium para a criadora de conteúdo Millenna Letícia (beleza, maquiagem,
-skincare e cuidados capilares), pensado como portfólio para marcas. Usa 'Scrollytelling' e
-tem como referência o dinamismo de sites como Salon Line e Lando Norris, com o rigor técnico
-(performance, acessibilidade, SEO, privacidade) esperado de sites de grandes marcas.
+Portfólio de Millenna Letícia (beleza, maquiagem, skincare e cuidados capilares) para marcas que
+procuram uma criadora de conteúdo. A página conta uma história com a rolagem: um retrato ao sol
+cuja luz muda da manhã à noite, um carrossel 3D de vídeos em volta de uma ring light, fotos, marcas,
+números e contato. O rigor técnico (desempenho, acessibilidade, busca, privacidade) vale tanto
+quanto o visual.
 
 2. ARQUITETURA E TECNOLOGIAS
 ----------------------------
-Site estático, sem framework, com alta performance e ZERO requisição a terceiros:
+Site estático, sem framework, com ZERO requisição a terceiros:
 - HTML5 semântico (index.html, privacidade.html, 404.html).
-- CSS3 nativo com variáveis, Flexbox e Grid (styles.css).
-- JavaScript Vanilla (script.js) + GSAP/ScrollTrigger 3.12.2 AUTOHOSPEDADOS em assets/vendor/gsap/.
-- Fontes AUTOHOSPEDADAS (WOFF2, subconjunto latin) em assets/fonts/. Nunca voltar a usar
-  Google Fonts/CDNs: isso envia o IP do visitante a terceiros (LGPD) e exige afrouxar a CSP.
-- Service Worker (sw.js): rede-primeiro para HTML/CSS/JS, stale-while-revalidate para
-  imagens/fontes, vídeos e requisições Range fora do cache.
+- CSS nativo com variáveis, Flexbox e Grid (styles.css), o mesmo para as três páginas.
+- JavaScript puro:
+    boot.js    roda antes da primeira pintura e escolhe a versão viva ou a parada.
+    script.js  rolagem, menu, animações, galeria e palco 3D (módulo; o three.js entra por import()).
+    sw.js      service worker: rede primeiro para HTML/CSS/JS, cache que se atualiza sozinho para
+               imagens e fontes, vídeos e requisições Range fora do cache.
+- Bibliotecas AUTOHOSPEDADAS em assets/vendor/: GSAP + ScrollTrigger 3.12.2, Lenis 1.3.32 e
+  three.js 0.188.0, todas com hash em assets/vendor/INTEGRITY.json.
+- Fontes AUTOHOSPEDADAS (WOFF2, subconjunto latin) em assets/fonts/. Nunca voltar a usar Google
+  Fonts/CDNs: isso envia o IP do visitante a terceiros (LGPD) e exige afrouxar a CSP.
 - Scripts utilitários em scripts/ (Node >= 18, sem dependências; lib.mjs é a base compartilhada):
     npm run dev      -> servidor local com os cabeçalhos reais do _headers (CSP incluída) e allowlist
     npm run preview  -> idem, servindo dist/
     npm run check    -> links, ids, ARIA, CSP, JSON-LD, contraste WCAG + portão de segurança OWASP
     npm run build    -> roda o check e gera dist/ SOMENTE com arquivos públicos
-                        (--domain=https://... troca o placeholder; --target=apache|vercel gera .htaccess/vercel.json)
+- Publicação automática: .github/workflows/publicar.yml. Todo pull request passa pelo check; o que
+  entra na main vai ao ar no GitHub Pages.
 
-2b. REFINOS DE UX/UI JÁ APLICADOS (manter)
-------------------------------------------
-- Marcas: .brand-logo tem altura FIXA (132px) e a imagem é centralizada com object-fit: contain, então
-  logos de proporções diferentes mantêm os nomes alinhados. Logos em fundo branco (Pantene, Dove,
-  La Roche-Posay) foram recortados sem margem (originais em _originais/images/). Ao trocar um logo,
-  recorte a margem branca; senão ele parece menor que os outros.
-- Hero: botão primário cheio (.btn-primary) x secundário em contorno (.btn-ghost, box-shadow inset).
-- Seção Conteúdo: link "Ver mais no TikTok" (.link-arrow); no celular, pontos indicadores do carrossel
-  (.carousel-dots, criados por initCarouselDots no script.js; decorativos, aria-hidden).
-- Alvos de toque >= 44px sem mudar o visual (padding vertical em links, ::before no logo).
-- text-wrap: balance (títulos/frases curtas) e pretty (parágrafos) evitam palavra órfã.
-- Algarismos alinhados (font-feature-settings 'lnum') nos números grandes (Em números e 20M+).
-- Espaçamento vertical de seções reduzido no celular (<= 768px); "Sobre" centralizado na altura (flex).
-- Imagens: cache de 1h (_headers); o Service Worker usa stale-while-revalidate. Para testar uma troca de
-  imagem na hora, use Ctrl+Shift+R.
+COMO O PALCO 3D FUNCIONA
+- Um <canvas id="stage"> fixo atrás da página. As seções opacas passam por cima dele; abertura,
+  vídeos e contato são transparentes e mostram o palco. Todo texto é HTML de verdade.
+- Abertura: a foto tem um mapa de relevo (hero-mapa.webp: normal em R e G, profundidade em B). Com
+  ele o rosto se desloca com o mouse, recebe a luz da hora escolhida e a sombra da palmeira dobra
+  sobre a pele. Trocou a foto? É preciso refazer o mapa.
+- Folhas de costela-de-adão: malha curvada com mapas de cor, relevo e contorno (monstera-*.webp).
+- Vídeos: cinco painéis curvos girando em volta da ring light, ligados à rolagem.
+- Um só laço (gsap.ticker) cuida de tudo. Se a máquina não dá conta, a cena é desenhada um pouco
+  menor, sem mexer no texto.
+
+DUAS VERSÕES, O MESMO CONTEÚDO
+- <html class="static"> é a versão PARADA: vale sem JavaScript, sem WebGL, com "reduzir movimento"
+  ou quando alguma biblioteca falha. Tem uma imagem pronta das folhas e os cinco vídeos como links.
+- O boot.js troca para class="viva" quando o aparelho aguenta. Se o script.js não rodar, o próprio
+  boot.js volta para a parada no evento load.
 
 3. REGRAS CRÍTICAS (NÃO QUEBRAR)
 --------------------------------
-- Site precisa funcionar SEM GSAP e SEM JavaScript: estados iniciais "escondidos" do hero só
-  valem em @media (scripting: enabled) e html:not(.no-gsap). Se o GSAP falhar, script.js adiciona
-  a classe `no-gsap` ao <html> e tudo fica visível.
-- Animações de entrada com gsap.from() usam clearProps: sem isso o GSAP deixa `transform` inline
-  que anula os :hover do CSS.
-- Não usar backdrop-filter direto na .navbar (cria containing block e quebra o menu mobile
-  position:fixed). O desfoque vive em .navbar::before.
+- O site precisa funcionar na versão parada. Ao criar algo novo, veja como ele aparece com
+  class="static". npm run check falha se a volta para a versão parada sumir.
 - CSP estrita (sem 'unsafe-inline', sem scripts/estilos inline): não adicionar style="" nem <script>
   inline. A CSP da <meta> de cada página e a do _headers devem ser idênticas (npm run check valida).
-- Trusted Types: a CSP tem require-trusted-types-for 'script' e trusted-types sw-url. Qualquer
-  atribuição de string a sinks (innerHTML, script.src/textContent, eval...) é bloqueada pelo navegador.
-  Não use esses sinks; se precisar de um novo, crie uma política dedicada e validada (como a
-  "sw-url" em script.js, que só aceita ./sw.js) e inclua o nome na CSP (_headers + <meta> das 3 páginas).
-- Zero terceiros: nenhuma origem externa na CSP, nenhum CDN, nenhum npx/dependência npm. O GSAP tem
-  hash em assets/vendor/gsap/INTEGRITY.json (check falha se o arquivo mudar; ao atualizar, recalcule).
-- Metadados: fotos/vídeos novos precisam estar sem GPS/EXIF/IDs (check bloqueia). Ver SEGURANCA.txt.
-- npm run check é o portão de qualidade e segurança (OWASP Top 10:2025); npm run build só gera dist/
-  se ele passar. Ao mudar cabeçalhos/CSP, mantenha <meta> e _headers idênticos (exceto frame-ancestors).
-- Contraste mínimo WCAG AA (4,5:1 texto normal, 3:1 texto grande). Não usar purple-300/400 para texto.
-- Publicar SEMPRE a pasta dist/ (npm run build). A raiz contém arquivos internos (AGENTS.txt,
-  README.txt, package.json, scripts/, _originais/).
-- Vídeos: H.264, sem áudio, 480x600 (4:5, já recortado), ≤ ~3 MB cada, com poster em
-  assets/posters/. Originais ficam em _originais/ (fora do repositório e do dist).
+- Trusted Types: a CSP tem require-trusted-types-for 'script' e trusted-types sw-url. Não use
+  innerHTML, eval nem script.src. A única política é a "sw-url", em script.js, que só aceita ./sw.js.
+- Endereço montado em JavaScript começa por texto fixo (`assets/...` ou `https://www....`), nunca
+  por uma variável. O check bloqueia o contrário.
+- Zero terceiros: nenhuma origem externa na CSP, nenhum CDN, nenhum npx, nenhuma dependência npm.
+- VÍDEOS: nenhum é baixado na abertura. Eles entram perto da seção, primeiro o da frente e depois os
+  vizinhos, um por vez, com a capa até o primeiro quadro. Com "economia de dados" ligada ficam só as
+  capas. Os cinco juntos pesam 10 MB: não volte a baixar todos de uma vez.
+- O three.js só é importado na versão viva.
+- Menu do celular: não pôr backdrop-filter, filter nem transform no .nav aberto (cria bloco de
+  contenção e quebra o menu de tela cheia, que é position: fixed).
+- O body tem overflow-x: clip, e não hidden (hidden quebraria o position: sticky dos vídeos).
+- O service worker só apaga caches que começam com "millenna-": no GitHub Pages todos os projetos da
+  mesma conta dividem a mesma origem.
+- Metadados: fotos/vídeos novos precisam estar sem GPS/EXIF/IDs (o check bloqueia). Ver SEGURANCA.txt.
+- Contraste mínimo WCAG AA (4,5:1 texto normal, 3:1 texto grande).
+- Publicar SEMPRE a pasta dist/ (npm run build), nunca a raiz.
 
-4. IDENTIDADE VISUAL E DESIGN SYSTEM
-------------------------------------
-- Paleta: tema claro (Slate 900 sobre Slate 50), acentos Roxo (Purple 600/700/800) e Dourado (Gold 500).
-- Tipografia: Playfair Display (títulos), Plus Jakarta Sans (corpo).
-- Efeitos: glassmorphism, marquee de palavras-chave, carrossel de nomes ao fundo, cursor com brilho
-  (somente mouse), botões magnéticos (somente mouse), partículas no hero (pausam fora da tela).
-- Bordas arredondadas (1.5rem a 3rem), sombras suaves, gradiente roxo/dourado.
+4. IDENTIDADE VISUAL (aprovada pelo cliente; não mudar sem pedir)
+-----------------------------------------------------------------
+- Paleta: ameixa (#180c22, #2a1240) nos fundos escuros, lilás claro (#f4eef9) nas seções claras,
+  roxo-fundo (#3f1064) nos números, creme (#fff6ec) nos títulos e botões, ouro (#ffd08a) e cobre
+  (#ee9864) nos destaques. Terracota na abertura, vinda da luz do sol.
+- Tipografia: Mona Sans no corte largo para títulos ("Mona Larga" no CSS) e Plus Jakarta Sans para
+  textos. Sem serifa.
+- Escala contida: nada de letra ou número gigante, e nenhum conteúdo colado nas bordas da página.
+- A abertura não usa ring light. Ela aparece só nos vídeos e no contato.
+- A seção de vídeos está aprovada como está.
+- Movimento com motivo: um momento forte por parte da página, transições curtas, respeito a
+  prefers-reduced-motion.
 
 5. ESTRUTURA DE SEÇÕES
 ----------------------
-A. Navbar fixa (hambúrguer a partir de 960px; Esc fecha; foco preso; marca a seção atual).
-B. Hero (#hero): entrada animada; preloader curto (~1s) exibido uma vez por sessão.
-   Fundo roxo suave ATIVO pela classe `hero--roxo` na <section class="hero hero--roxo"> (bloco "HERO ROXO"
-   no styles.css; o script.js também a lê: nesta variante o nome gigante de fundo se move mas não esmaece).
-   Para voltar ao fundo branco original, remova só essa classe do index.html (backup em _originais/antes-hero-roxo/).
-C. Sobre (#about): foto + bio sobre carrossel de nomes decorativo (aria-hidden).
-D. Marquee decorativo.
-E. Conteúdo (#services): grid de 5 vídeos (lazy-load; no mobile vira carrossel com snap). Cada card é um
-   <a> (nova aba, noopener noreferrer) para o post original, com selo da rede (TikTok/Instagram):
-   Beleza e Hair Care -> TikTok; Creator, Makeup e Lifestyle -> Instagram Reels. Os links são mantidos
-   SEM parâmetros de rastreio de compartilhamento (_r, _t, mdxt, vrfl, xtok). Ao trocar um vídeo,
-   atualize o href e o selo (TikTok usa o path do ícone de nota; Instagram usa o ícone de câmera).
-F. Fotos (#fotos): 12 cards. ATENÇÃO: as imagens em assets/images/fotos/ ainda são placeholders.
-G. Marcas (#brands): 8 logos (4 colunas desktop, 2 colunas abaixo de 900px).
-H. Redes (#social): bento grid TikTok/Instagram + card "Em números" (8,5% engajamento como número-âncora,
-   +400k curtidas com o coração vermelho do Instagram, +20k seguidores; o coração "pula" no hover).
-I. Contato (#contact): botão "Entrar em Contato" abre o WhatsApp (wa.me/559284657827, mensagem
-   pré-preenchida, nova aba); abaixo, e-mail como alternativa. Se trocar o número, atualize o href e
-   confirme se é o formato registrado no WhatsApp (celulares do Brasil costumam ter o 9º dígito).
-J. Rodapé: política de privacidade, redes, ano automático.
-K. privacidade.html (LGPD) e 404.html (usa caminhos absolutos, pois é servida em qualquer URL).
+A. Menu fixo (.nav): some ao descer, volta ao subir e some de novo 2,5 s depois se a pessoa parar.
+   No celular vira tela cheia (Esc fecha). Em cima, a barra de progresso em 7 partes (.stories).
+B. Abertura (#inicio): retrato ao sol e o controle "Arraste o sol" (#hora), de manhã até a noite.
+C. Faixa de palavras (.ticker), decorativa, que acelera com a rolagem.
+D. Sobre (#sobre): dois retratos que inclinam com o mouse e a bio.
+E. Vídeos (#videos): carrossel 3D. Cada vídeo leva ao post original (nova aba, noopener noreferrer):
+   Beleza e Hair care no TikTok; Creator, Makeup e Lifestyle no Instagram. Links SEM parâmetros de
+   rastreio (_r, _t, igsh...). Para trocar um vídeo: assets/videos/videoN.mp4, a capa em
+   assets/posters/videoN.webp, a linha em VIDEOS (script.js) e o link em .reel-fallback (index.html).
+   O check acusa se os dois lados ficarem diferentes.
+F. Galeria (#galeria): oito fotos com ampliação. Cada uma tem a miniatura (fotoN.webp, 640x800) e a
+   grande (fotoN-g.webp, 9:16) em assets/images/fotos/.
+G. Marcas (#marcas): dez marcas em círculos (assets/images/marcas/, 288x288).
+H. Números (#numeros): 20M+ visualizações, 400k+ curtidas, 20k+ seguidores no TikTok e 6,7% de
+   engajamento. Os 6,7% são curtidas, comentários, compartilhamentos e salvos sobre visualizações
+   dos 19 vídeos mais recentes do TikTok em dezembro de 2026, no lugar dos 8,5% de antes: ao
+   atualizar, recalcule em vez de arredondar para cima.
+I. Contato (#contato): WhatsApp (wa.me/559284657827, mensagem pronta, nova aba).
+J. Rodapé: navegação, redes, política de privacidade, crédito da Iwakatech (o botão abre o WhatsApp
+   da empresa; o número não aparece escrito) e ano automático.
+K. privacidade.html (LGPD) e 404.html (usa caminhos absolutos, pois responde em qualquer endereço;
+   o build acrescenta a subpasta neles).
 
-6. PENDÊNCIAS QUE DEPENDEM DE CONTEÚDO/DECISÃO DO CLIENTE
----------------------------------------------------------
-- Domínio real (hoje https://millennaleticia.com é placeholder): usar npm run build -- --domain=...
-  e conferir o e-mail contato@... (não é trocado automaticamente).
-- 12 fotos reais em assets/images/fotos/foto1..12.jpg (proporção 3:4).
-- Comprovar/atualizar números (20M+ visualizações, +400k curtidas, +20k seguidores, 8,5%) e
-  confirmar autorização de uso dos logos das marcas.
-- Se adotar analytics/pixels/cookies: implementar banner de consentimento ANTES, liberar na CSP
-  somente os domínios necessários e atualizar privacidade.html.
+6. PENDÊNCIAS QUE DEPENDEM DE DECISÃO DO CLIENTE
+------------------------------------------------
+- E-mail de contato: o antigo (contato@ no domínio da Millenna) saiu do site porque o domínio nunca
+  foi registrado e qualquer pessoa poderia recebê-lo. Quando houver um que funcione: contato
+  (#contato), rodapé (Parcerias), JSON-LD do index.html, privacidade.html e .well-known/security.txt.
+- Domínio próprio: https://millennaleticia.com é só um marcador nos arquivos, trocado no build.
+  Ao registrar um domínio, mude o endereço em .github/workflows/publicar.yml e em Settings > Pages.
+- Confirmar autorização de uso dos logos das marcas e das fotos de campanha.
+- Se adotar analytics/pixels/cookies: implementar consentimento ANTES, liberar na CSP somente os
+  domínios necessários e atualizar privacidade.html.
 - Revisão jurídica da política de privacidade.
 
-Última atualização: 1º de novembro de 2026.
+Última atualização: 23 de dezembro de 2026.

@@ -4,14 +4,15 @@ SEGURANÇA — OWASP TOP 10:2025 APLICADO AO SITE MILLENNA LETÍCIA
 Escopo: site ESTÁTICO (HTML/CSS/JS), sem backend, sem banco de dados, sem login, sem formulários e
 sem cookies. Por isso itens como Autenticação e SQL Injection não se aplicam, mas todos os demais
 têm controles ativos e verificados automaticamente por `npm run check` (que bloqueia o build).
+Hospedagem atual: GitHub Pages, publicado por .github/workflows/publicar.yml.
 
 Referência: https://owasp.org/Top10/2025/
 
 RESUMO
 ------
-  A01 Broken Access Control ..................... ATENDIDO  (exposição de arquivos internos, clickjacking)
-  A02 Security Misconfiguration ................. ATENDIDO  (cabeçalhos, CSP, hospedagem)
-  A03 Software Supply Chain Failures ............ ATENDIDO  (zero dependências npm, GSAP com hash)
+  A01 Broken Access Control ..................... ATENDIDO  (exposição de arquivos internos)
+  A02 Security Misconfiguration ................. PARCIAL   (CSP ativa; o GitHub Pages não envia os demais cabeçalhos)
+  A03 Software Supply Chain Failures ............ ATENDIDO  (zero dependências npm, bibliotecas com hash, actions fixadas)
   A04 Cryptographic Failures .................... ATENDIDO  (HTTPS forçado, nada sensível guardado)
   A05 Injection ................................. ATENDIDO  (CSP + Trusted Types; nenhum sink no JS)
   A06 Insecure Design ........................... ATENDIDO  (superfície mínima, privacidade por padrão)
@@ -28,10 +29,22 @@ A01 — Controle de acesso
     .git, .env, *.log e qualquer outra pasta oculta) aparecer lá.
   - Servidor local (npm run dev) serve apenas a lista pública: /AGENTS.txt, /package.json, /scripts/*,
     /_originais/* respondem 404; path traversal (../, %2e%2e) bloqueado; só GET/HEAD.
-  - Clickjacking: X-Frame-Options: DENY + CSP frame-ancestors 'none'. COOP same-origin, CORP same-site.
+  - Clickjacking: X-Frame-Options: DENY + CSP frame-ancestors 'none'. COOP same-origin, CORP same-site
+    (só em hospedagem que lê o _headers: ver "Limite do GitHub Pages").
   - Vazamento de localização: `check` falha se uma foto tiver GPS no EXIF ou um vídeo tiver localização.
     Os vídeos publicados foram limpos de metadados (IDs de plataforma, encoder, localização).
   - Apache (.htaccess gerado): bloqueia dotfiles e arquivos internos caso a raiz seja publicada por engano.
+
+LIMITE DO GITHUB PAGES
+----------------------
+O GitHub Pages não lê o _headers e não deixa configurar cabeçalhos. No ar, hoje:
+  - VALEM: HTTPS obrigatório, HSTS de 1 ano (enviado pelo próprio GitHub) e toda a CSP da <meta>, com
+    Trusted Types. É a parte que impede script de fora e vazamento de dados.
+  - NÃO VALEM: X-Frame-Options e frame-ancestors (outro site poderia exibir este dentro de um quadro),
+    X-Content-Type-Options, Permissions-Policy, COOP e CORP. O risco é baixo aqui: não há login,
+    formulário, pagamento nem dado de visitante para capturar.
+  - O cache é de 10 minutos para todos os arquivos.
+Em Netlify, Cloudflare Pages, Vercel ou Apache o _headers volta a valer por inteiro, sem mudar o código.
 
 A02 — Configuração
   - Cabeçalhos (arquivo _headers; gerados também para Apache e Vercel via --target): CSP, HSTS,
@@ -47,15 +60,18 @@ A02 — Configuração
 A03 — Cadeia de suprimentos
   - Nenhuma dependência npm (nem de desenvolvimento). Nenhum `npx` (que baixaria código não fixado a
     cada execução). package.json com "private": true.
-  - GSAP 3.12.2 copiado para assets/vendor/gsap/ com hash SHA-384 em INTEGRITY.json, idêntico ao
-    publicado no cdnjs. `check` recalcula o hash: arquivo alterado = erro. `npm audit`: 0 vulnerabilidades.
-    (Há versão mais nova, 3.15.0; atualizar é opcional e deve ser feito conferindo hash e testando.)
+  - GSAP 3.12.2, Lenis 1.3.32 e three.js 0.188.0 copiados para assets/vendor/, com origem, versão,
+    licença e hash SHA-384 em assets/vendor/INTEGRITY.json. `check` recalcula: arquivo alterado, ou
+    script novo fora da lista, é erro. GSAP idêntico ao do cdnjs; Lenis idêntico ao do pacote do npm;
+    three.js minificado pelo jsDelivr a partir do pacote oficial.
+  - Publicação: as actions do GitHub são fixadas por SHA, o token só lê o repositório, e apenas a
+    etapa de publicar pode escrever no Pages.
   - Fontes autohospedadas (OFL). Sem CDN, sem Google Fonts, sem tag manager, sem pixel.
 
 A04 — Criptografia / transporte
   - HSTS + CSP upgrade-insecure-requests. `check` falha se existir qualquer recurso http:// (conteúdo misto).
-  - O site não guarda segredos, senhas, tokens, cookies nem localStorage. O único armazenamento é um
-    sessionStorage com um indicador "animação de abertura já exibida".
+  - O site não guarda segredos, senhas, tokens, cookies, localStorage nem sessionStorage. Só o cache
+    dos próprios arquivos, feito pelo service worker.
 
 A05 — Injeção
   - Sem backend (nada de SQL/NoSQL/comando). Contra DOM XSS: o JS próprio não usa innerHTML, eval,
@@ -64,7 +80,9 @@ A05 — Injeção
     única política, "sw-url", que só aceita a URL fixa ./sw.js (para registrar o Service Worker).
   - Testado em navegador real (Chromium): injeção de innerHTML, <script> inline, script externo,
     imagem/fetch de exfiltração e iframe externo foram TODOS bloqueados.
-  - mailto: com destinatário e assunto fixos (sem parâmetros vindos do usuário).
+  - Endereços montados em JavaScript começam por texto fixo (`assets/...`, `https://www....`); o
+    `check` bloqueia atribuição de href/src a partir de variável.
+  - Links do WhatsApp com número e mensagem fixos (sem parâmetros vindos do usuário).
 
 A06 — Design inseguro
   - Superfície de ataque mínima por desenho: sem formulários, sem APIs, sem terceiros. Se um dia
@@ -78,34 +96,34 @@ A07 — Autenticação
   - Não se aplica. Se adicionar área logada/painel: reavaliar tudo (MFA, sessão, rate-limit, senhas).
 
 A08 — Integridade
-  - Integridade do GSAP verificada por hash (A03). Nenhum script de terceiros executa na página.
+  - Integridade das bibliotecas verificada por hash (A03). Nenhum script de fora executa na página.
   - Service Worker: só armazena respostas 200, da própria origem, sem "no-store"; cache com limite de
     entradas; vídeos e requisições Range nunca passam pelo cache; rede primeiro para HTML/CSS/JS
-    (uma versão corrompida/antiga não "gruda" no visitante).
+    (uma versão corrompida/antiga não "gruda" no visitante). Só apaga caches com o prefixo
+    "millenna-", para não mexer nos outros sites da mesma conta no GitHub Pages.
   - Build reproduzível e protegido por portão de qualidade (check) antes de gerar dist/.
 
 A09 — Registro e alerta (PARCIAL — site estático não gera logs próprios)
   - Servidor local registra cada requisição. Em produção, o registro/alerta é da hospedagem: ver abaixo.
 
 A10 — Condições excepcionais
-  - 404.html com os mesmos cabeçalhos de segurança; servidor local responde 404/405/416 corretamente.
+  - 404.html com a mesma CSP; servidor local responde 404/405/416 corretamente.
   - Service Worker: falha de rede cai no cache/página inicial; nunca lança erro para o visitante.
-  - script.js: cada módulo roda isolado (um erro não derruba os demais); se o GSAP falhar o site
-    aparece completo (classe no-gsap); preloader tem rede de segurança de 3 s.
+  - Sem JavaScript, sem WebGL, ou se uma biblioteca falhar, a página aparece completa na versão
+    parada (classe "static"). O boot.js volta para ela se o script.js não chegar a rodar.
 
 AÇÕES QUE DEPENDEM DE VOCÊ (fora do código)
 -------------------------------------------
-  1. Ative autenticação em 2 fatores no registro do domínio, na hospedagem, no e-mail e no
-     TikTok/Instagram (conta sequestrada é o risco mais provável para uma criadora de conteúdo).
-  2. E-mail do domínio: configure SPF, DKIM e DMARC no DNS (impede que terceiros enviem e-mails
-     "como se fossem" contato@seudominio). Se possível, CAA e DNSSEC.
-  3. Hospedagem: ative HTTPS automático (Let's Encrypt), log de acesso e alerta de indisponibilidade
-     (monitor de uptime). Registre o site no Google Search Console (alerta de malware/segurança).
-  4. Depois de publicar, confira os cabeçalhos em https://securityheaders.com e https://observatory.mozilla.org
-     (nota esperada: A/A+).
-  5. Renove a data Expires do .well-known/security.txt antes de 31/10/2027 e confirme que o e-mail
-     de contato existe.
-  6. Fotos novas: remova metadados antes de colocar em assets/images/fotos/ (o check bloqueia GPS):
+  1. Ative autenticação em 2 fatores no GitHub (quem entra na conta publica no site), no registro do
+     domínio e no TikTok/Instagram (conta sequestrada é o risco mais provável para uma criadora).
+  2. E-mail de contato: use um que exista e seja da Millenna. O antigo saiu do site porque o domínio
+     dele não está registrado. Com domínio próprio, configure SPF, DKIM e DMARC no DNS (impede que
+     terceiros enviem e-mails em nome dela).
+  3. Registre o site no Google Search Console (alerta de malware e de segurança).
+  4. Se mudar para uma hospedagem que lê o _headers, confira os cabeçalhos em
+     https://securityheaders.com e https://developer.mozilla.org/en-US/observatory.
+  5. Renove a data Expires do .well-known/security.txt antes de 31/10/2027.
+  6. Fotos novas: remova metadados antes de colocar em assets/images/ (o check bloqueia GPS):
        exiftool -all= -overwrite_original foto.jpg
      Sem exiftool: ffmpeg -i foto.jpg -map_metadata -1 -q:v 2 saida.jpg
 

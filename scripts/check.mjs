@@ -21,6 +21,7 @@ const warn = (m) => warns.push(m);
 const read = (p) => readFileSync(join(ROOT, p), "utf8");
 
 const PAGES = ["index.html", "privacidade.html", "404.html"];
+const SCRIPTS = ["boot.js", "script.js", "sw.js"];
 
 // ---------- HTML ----------
 for (const page of PAGES) {
@@ -98,8 +99,28 @@ for (const m of sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)) {
 }
 
 // ---------- JS (sintaxe) ----------
-for (const f of ["script.js", "sw.js"]) {
+for (const f of SCRIPTS) {
     try { new vm.Script(read(f), { filename: f }); } catch (e) { err(`${f}: erro de sintaxe — ${e.message}`); }
+}
+
+// ---------- Mídia que o script.js busca (um nome errado aqui só apareceria com o site no ar) ----------
+{
+    const js = read("script.js");
+    for (const m of js.matchAll(/'((?:images|posters|videos)\/[^'`$]+)'/g)) {
+        if (!existsSync(join(ROOT, "assets", m[1]))) err(`script.js: arquivo inexistente assets/${m[1]}`);
+    }
+    const three = (js.match(/THREE_URL = '([^']+)'/) || [])[1];
+    if (!three || !three.startsWith("./assets/vendor/") || !existsSync(join(ROOT, three))) err(`script.js: three.js fora de assets/vendor/ ou inexistente (${three})`);
+    const reel = (js.match(/\bpost: '/g) || []).length;
+    for (let i = 1; i <= reel; i++) {
+        for (const f of [`assets/videos/video${i}.mp4`, `assets/posters/video${i}.webp`]) if (!existsSync(join(ROOT, f))) err(`script.js: vídeo ${i} do carrossel sem ${f}`);
+    }
+    // o carrossel (script.js) e a versão parada (index.html) precisam levar aos mesmos posts
+    const html = read("index.html");
+    for (const m of js.matchAll(/\bpost: '([^']+)'/g)) if (!html.includes(`https://www.${m[1]}`)) err(`index.html: falta em .reel-fallback o link ${m[1]}`);
+    for (const m of html.matchAll(/data-foto="([^"]+)"/g)) {
+        if (!existsSync(join(ROOT, `assets/images/fotos/${m[1]}-g.webp`))) err(`index.html: foto "${m[1]}" sem a versão grande (-g.webp)`);
+    }
 }
 
 // ---------- CSS ----------
@@ -126,30 +147,26 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 const t = (n) => tokens[n];
 const PAIRS = [
     // [descrição, texto, fundo, mínimo]
-    ["texto principal", t("text-main"), t("bg-primary"), 4.5],
-    ["texto secundário", t("text-muted"), t("bg-primary"), 4.5],
-    ["eyebrow / legendas (purple-700)", t("purple-700"), "#ffffff", 4.5],
-    ["CTA da navbar (purple-700)", t("purple-700"), t("bg-primary"), 4.5],
-    ["hero 'LETÍCIA' (fim do gradiente, texto grande)", t("purple-500"), t("bg-primary"), 3],
-    ["botão primário (branco/purple-600)", "#ffffff", t("purple-600"), 4.5],
-    ["botão ghost (branco/purple-600)", "#ffffff", t("purple-600"), 4.5],
-    ["card dourado (texto escuro/gold-500)", t("text-main"), t("gold-500"), 4.5],
-    ["card roxo (branco/purple-800)", "#ffffff", t("purple-800"), 4.5],
-    ["menu mobile (purple-100/fundo escuro)", t("purple-100"), "#0f081c", 4.5],
-    // Hero roxo (pior caso = parte mais escura do gradiente de fundo)
-    ["hero roxo: 'MILLENNA' (text-main)", t("text-main"), t("hero-bg-2"), 4.5],
-    ["hero roxo: 'LETÍCIA' (purple-600, ponto mais claro do gradiente)", t("purple-600"), t("hero-bg-2"), 3],
-    ["hero roxo: subtítulo (purple-800)", t("purple-800"), t("hero-bg-2"), 4.5],
-    ["hero roxo: tagline (slate-700)", "#334155", t("hero-bg-2"), 4.5],
-    ["hero roxo: links da navbar (text-muted)", t("text-muted"), t("hero-bg-1"), 4.5],
-    ["hero roxo: logo e Contato da navbar (purple-700)", t("purple-700"), t("hero-bg-1"), 4.5],
-    // Card "Em números" (fundo roxo: pior caso = ponto mais claro do gradiente, purple-700)
-    ["card Em números: texto branco", "#ffffff", t("purple-700"), 4.5],
-    ["card Em números: unidade k/% (purple-200)", t("purple-200"), t("purple-700"), 4.5],
-    ["card Em números: sinal + (gold-400)", t("gold-400"), t("purple-700"), 3],
-    // Botão secundário do hero (contorno): texto purple-800 sobre branco 45% + lavanda (#eee3fb)
-    ["botão secundário do hero (purple-800)", t("purple-800"), "#eee3fb", 4.5],
-    ["link 'Ver mais no TikTok' (purple-700 s/ branco)", t("purple-700"), "#ffffff", 4.5]
+    ["seções claras: títulos e destaques", t("tinta"), t("lilas"), 4.5],
+    ["seções claras: parágrafos", t("cinza"), t("lilas"), 4.5],
+    ["seções claras: assinatura e citação", t("cobre-escuro"), t("lilas"), 4.5],
+    ["política de privacidade: links", t("roxo"), t("lilas"), 4.5],
+    ["fundo escuro: nome e títulos", t("creme"), t("ameixa"), 4.5],
+    ["menu: links", "#eadff2", t("ameixa"), 4.5],
+    ["menu: seção atual", t("ouro"), t("ameixa"), 4.5],
+    ["botão cheio", t("ameixa-2"), t("creme"), 4.5],
+    ["vídeos: palavra em destaque (texto grande)", t("cobre"), t("ameixa-2"), 3],
+    ["vídeos: abas", "#a996ba", t("ameixa-2"), 4.5],
+    ["vídeos: link para o post", t("ouro"), t("ameixa-2"), 4.5],
+    ["vídeos: botão Assistir", t("tinta"), "#ffffff", 4.5],
+    ["galeria: nome da foto", t("creme"), t("ameixa"), 4.5],
+    ["números: valores", t("ouro"), t("roxo-fundo"), 4.5],
+    ["números: legendas", "#eadff2", t("roxo-fundo"), 4.5],
+    ["números: texto de apoio e redes", "#e1d0f2", t("roxo-fundo"), 4.5],
+    ["contato: texto", "#e6dcee", t("ameixa"), 4.5],
+    ["rodapé: textos", "#c9bbd6", "#12081b", 4.5],
+    ["rodapé: caixa do estúdio, texto", "#dccdea", t("ameixa-2"), 4.5],
+    ["rodapé: caixa do estúdio, nome", t("ouro"), t("ameixa-2"), 4.5]
 ];
 for (const [name, fg, bg, min] of PAIRS) {
     if (!fg || !bg) { warn(`contraste: token ausente para "${name}"`); continue; }
@@ -224,11 +241,12 @@ if (!/max-age=(\d{7,})/.test(globalHeaders.get("Strict-Transport-Security") || "
         [/set(Timeout|Interval)\s*\(\s*['"`]/, "setTimeout/setInterval com string"],
         [/\.setAttribute\(\s*['"](on\w+|style|srcdoc)['"]/i, "setAttribute de atributo executável (on*, style, srcdoc)"],
         [/document\.cookie|localStorage|indexedDB/, "armazenamento persistente (exige consentimento/LGPD)"],
-        // única atribuição de URL permitida: o vídeo lazy-load, que lê um data-src escrito no nosso próprio HTML
-        [/\.(href|src|action)\s*=(?!=)(?!\s*['"`])(?!\s*video\.dataset\.src\s*;)/, "atribuição dinâmica de URL"],
+        // endereço só pode nascer de um texto fixo ('...' ou `assets/${x}`), nunca de uma variável no começo
+        [/\.(href|src|action)\s*=(?!=)(?!\s*(?:['"]|`(?!\$\{)))/, "atribuição dinâmica de URL"],
+        [/jsdelivr|unpkg|cdnjs|googleapis|gstatic|googletagmanager|facebook\.net/i, "referência a terceiro (LGPD/CSP)"],
         [/location\.(href|assign|replace)\s*=|window\.open\s*\(/, "navegação controlada por script"]
     ];
-    for (const file of ["script.js", "sw.js"]) {
+    for (const file of SCRIPTS) {
         read(file).split("\n").forEach((line, i) => {
             const code = line.replace(/\/\/.*$/, "");
             for (const [re, label] of SINKS) if (re.test(code)) err(`[A05] ${file}:${i + 1} ${label}`);
@@ -249,10 +267,14 @@ for (const page of PAGES) {
 // A03/A08 Supply chain & integridade: dependências de terceiros copiadas e conferidas por hash
 {
     try {
-        const manifest = JSON.parse(read("assets/vendor/gsap/INTEGRITY.json"));
-        for (const [name, info] of Object.entries(manifest.arquivos)) {
-            const actual = "sha384-" + createHash("sha384").update(readFileSync(join(ROOT, info.caminho))).digest("base64");
-            if (actual !== info.integrity) err(`[A03/A08] ${info.caminho} foi ALTERADO (hash difere do INTEGRITY.json)`);
+        const listed = Object.assign({}, ...JSON.parse(read("assets/vendor/INTEGRITY.json")).bibliotecas.map((b) => b.arquivos));
+        for (const [path, integrity] of Object.entries(listed)) {
+            const actual = "sha384-" + createHash("sha384").update(readFileSync(join(ROOT, path))).digest("base64");
+            if (actual !== integrity) err(`[A03/A08] ${path} foi ALTERADO (hash difere do INTEGRITY.json)`);
+        }
+        for (const f of walk(join(ROOT, "assets/vendor"))) {
+            const path = f.slice(ROOT.length + 1).split(sep).join("/");
+            if (/\.m?js$/.test(path) && !listed[path]) err(`[A03] ${path} não está no INTEGRITY.json`);
         }
     } catch (e) { err(`[A03] INTEGRITY.json ausente/ilegível (${e.message})`); }
 
@@ -327,7 +349,9 @@ for (const page of PAGES) {
 // A10 Mishandling of Exceptional Conditions: páginas de erro e fallbacks existem
 if (!existsSync(join(ROOT, "404.html"))) err("[A10] 404.html ausente");
 if (!/Response\.error\(\)|catch\s*\(/.test(read("sw.js"))) err("[A10] sw.js sem tratamento de falha de rede");
-if (!/no-gsap/.test(read("script.js"))) err("[A10] script.js sem fallback quando o GSAP falha");
+// Sem JavaScript, sem WebGL ou com biblioteca fora do ar, o site aparece na versão parada (classe "static")
+if (!/<html[^>]*class="static"/.test(read("index.html"))) err('[A10] index.html: <html> precisa nascer com class="static" (site sem JavaScript)');
+for (const f of ["boot.js", "script.js"]) if (!/classList\.add\('static'\)/.test(read(f))) err(`[A10] ${f} sem a volta para a versão parada quando algo falha`);
 
 // ---------- Resultado ----------
 for (const w of warns) console.warn("⚠ " + w);

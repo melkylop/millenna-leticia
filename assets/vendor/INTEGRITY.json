@@ -1,0 +1,34 @@
+{
+  "_nota": "Hashes SHA-384 das bibliotecas copiadas para o projeto. npm run check recalcula e falha se um arquivo mudar ou se aparecer um .js aqui que não esteja na lista. Ao atualizar: baixe da origem, confira a versão, recalcule e atualize este arquivo.",
+  "bibliotecas": [
+    {
+      "nome": "GSAP e ScrollTrigger",
+      "versao": "3.12.2",
+      "licenca": "GSAP Standard \"no charge\"",
+      "origem": "https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/",
+      "arquivos": {
+        "assets/vendor/gsap/gsap.min.js": "sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS",
+        "assets/vendor/gsap/ScrollTrigger.min.js": "sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE"
+      }
+    },
+    {
+      "nome": "Lenis",
+      "versao": "1.3.32",
+      "licenca": "MIT",
+      "origem": "https://registry.npmjs.org/lenis/-/lenis-1.3.32.tgz (dist/lenis.min.js)",
+      "arquivos": {
+        "assets/vendor/lenis/lenis.min.js": "sha384-RQrdVij4tV17GVCNldm7ZbzebBRU7iihAQXwoA4F85FcNnzI8ONL7CQz4U/GWj1D"
+      }
+    },
+    {
+      "nome": "three.js",
+      "versao": "0.188.0",
+      "licenca": "MIT",
+      "origem": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/ (three.module.min.js e three.core.min.js, minificados pelo jsDelivr; aqui sem o \".min\" no nome, porque um importa o outro como ./three.core.js)",
+      "arquivos": {
+        "assets/vendor/three/three.module.js": "sha384-kpr3QEh3zBB1JNRR3Gw6ivsRaHFnU6x5SBj7N0Pu3WQQp2BBy+C6pUvpRFEmHj41",
+        "assets/vendor/three/three.core.js": "sha384-/G9KyhRndq5peZHkugkg7ilFZtpCWJ+pcSqJV3w6O25tUsZpFYX6tZVuEXKSKZGh"
+      }
+    }
+  ]
+}

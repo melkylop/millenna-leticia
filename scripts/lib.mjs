@@ -10,7 +10,7 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Tudo o mais (AGENTS.txt, README.txt, SEGURANCA.txt, package.json, scripts/, _originais/, pastas ocultas...) é interno.
 export const PUBLIC_FILES = [
     "index.html", "privacidade.html", "404.html",
-    "styles.css", "script.js", "sw.js",
+    "styles.css", "boot.js", "script.js", "sw.js",
     "site.webmanifest", "favicon.svg", "favicon.ico",
     "robots.txt", "sitemap.xml", "_headers"
 ];

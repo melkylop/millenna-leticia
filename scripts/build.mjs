@@ -9,6 +9,8 @@
 //   npm run build -- --domain=https://www.seudominio.com.br        (troca o domínio placeholder)
 //   npm run build -- --target=apache                                (gera .htaccess com os cabeçalhos)
 //   npm run build -- --target=vercel                                (gera vercel.json com os cabeçalhos)
+//   npm run build -- --target=github --domain=https://usuario.github.io/projeto
+//                                                                   (GitHub Pages, que fica em subpasta e não lê o _headers)
 //   (padrão/netlify/cloudflare: o próprio _headers já vale)
 //
 // O build só roda se "npm run check" passar (nenhum erro de segurança/qualidade chega ao dist/).
@@ -20,7 +22,7 @@ import { PUBLIC_DIRS, PUBLIC_FILES, ROOT, parseHeaders, toApache, toVercel } fro
 
 const PLACEHOLDER = "https://millennaleticia.com";
 const TEXT_EXT = /\.(html|xml|txt|webmanifest|json)$/i;
-const TARGETS = ["netlify", "cloudflare", "apache", "vercel"];
+const TARGETS = ["netlify", "cloudflare", "apache", "vercel", "github"];
 
 const args = Object.fromEntries(
     process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => {
@@ -43,11 +45,15 @@ if (!TARGETS.includes(target)) {
 }
 
 let domain = null;
+let base = ""; // subpasta em que o site fica, ex.: "/projeto" (vazio = raiz do domínio)
 if (args.domain) {
     try {
         const u = new URL(String(args.domain));
         if (u.protocol !== "https:" && u.hostname !== "localhost") throw new Error("use https");
-        domain = u.origin;
+        base = u.pathname.replace(/\/+$/, "");
+        if (base && target !== "github") throw new Error("subpasta só é aceita com --target=github");
+        if (!/^(\/[\w.-]+)*$/.test(base)) throw new Error("subpasta com caractere não permitido");
+        domain = u.origin + base;
     } catch (e) {
         console.error(`✖ --domain inválido: "${args.domain}" (${e.message}). Exemplo: --domain=https://www.seudominio.com.br`);
         process.exit(1);
@@ -81,6 +87,13 @@ for (const d of PUBLIC_DIRS) {
 const rules = parseHeaders(readFileSync(join(ROOT, "_headers"), "utf8"));
 if (target === "apache") writeFileSync(join(OUT, ".htaccess"), toApache(rules));
 if (target === "vercel") writeFileSync(join(OUT, "vercel.json"), toVercel(rules));
+if (target === "github") rmSync(join(OUT, "_headers")); // seria só um arquivo solto: o GitHub Pages não o lê
+
+// O 404.html usa caminhos absolutos (responde em qualquer endereço); em subpasta eles ganham o prefixo dela
+if (base) {
+    const page = join(OUT, "404.html");
+    writeFileSync(page, readFileSync(page, "utf8").replace(/\b(href|src)="\/(?!\/)/g, `$1="${base}/`));
+}
 
 // Troca o domínio placeholder pelo real (canonical, OG, JSON-LD, sitemap, robots, security.txt)
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -112,6 +125,7 @@ const bytes = files.reduce((s, f) => s + statSync(f).size, 0);
 console.log(`✔ ${relative(ROOT, OUT)}/ gerado: ${files.length} arquivos, ${(bytes / 1048576).toFixed(1)} MB (alvo: ${target})`);
 if (target === "apache") console.log("✔ .htaccess gerado com os cabeçalhos de segurança (requer mod_headers).");
 if (target === "vercel") console.log("✔ vercel.json gerado com os cabeçalhos de segurança.");
+if (target === "github") console.log("✔ GitHub Pages: vale a CSP da <meta>; os demais cabeçalhos do _headers não existem lá (ver SEGURANCA.txt).");
 if (domain) {
     console.log(`✔ Domínio ${domain} aplicado (${replaced} ocorrências substituídas)`);
 } else {
