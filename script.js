@@ -795,10 +795,13 @@ async function initStage() {
         drum.add(arm);
         loadImage(`posters/video${i + 1}.webp`).then((img) => {
             const t = new THREE.Texture(img); t.needsUpdate = true;
+            renderer.initTexture(t);
             if (!u.uMap.value) u.uMap.value = t;
         }).catch(() => {});
         return { u, video: null, playing: false, pedido: false };
     });
+    // Prepara os materiais já na abertura, em segundo plano: sem isso, a primeira aparição do carrossel prende a rolagem
+    renderer.compileAsync(scene, camera).catch(() => {});
 
     // Os vídeos pesam 10 MB: nenhum é baixado na abertura. Perto da seção vem o da frente e depois os
     // vizinhos, um por vez; até o primeiro quadro, o painel mostra a capa. Com "economia de dados"
