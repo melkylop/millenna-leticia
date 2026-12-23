@@ -1,9 +1,11 @@
 Fontes autohospedadas (subconjunto "latin", formato WOFF2, fontes variáveis)
 ============================================================================
 
-- Playfair Display  — Copyright 2017 The Playfair Display Project Authors
-  (https://github.com/clauseggers/Playfair-Display)
-- Plus Jakarta Sans — Copyright 2020 The Plus Jakarta Sans Project Authors
+- Mona Sans, corte largo (títulos): Copyright 2023, GitHub
+  (https://github.com/github/mona-sans). Texto completo da licença em mona-sans-LICENSE.txt.
+  O arquivo daqui é um recorte (largura 125%, pesos 400 a 650) e aparece no CSS como "Mona Larga",
+  porque "Mona Sans" é nome reservado pela licença.
+- Plus Jakarta Sans (textos): Copyright 2020 The Plus Jakarta Sans Project Authors
   (https://github.com/tokotype/PlusJakartaSans)
 
 Ambas licenciadas sob a SIL Open Font License, Version 1.1:
